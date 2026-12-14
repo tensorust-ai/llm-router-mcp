@@ -1,0 +1,28 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "tensorust-llm-router",
+  "displayName": "LLM Router by Tensorust",
+  "description": "Cheapest LLM that keeps quality, plus hallucination check. Remote MCP server, free previews, keyed full access.",
+  "version": "1.0.0",
+  "logo": "logo.png",
+  "author": {
+    "name": "Tensorust LLC",
+    "url": "https://tensorust.com"
+  },
+  "homepage": "https://router.tensorust.com/api/checkout?plan=pro&channel=antigravity",
+  "repository": "https://github.com/tensorust-ai/llm-router-mcp",
+  "license": "MIT",
+  "keywords": [
+    "llm",
+    "router",
+    "routing",
+    "cost",
+    "hallucination",
+    "mcp"
+  ],
+  "suggestedPrompts": [
+    "Which model should I use for this prompt at the lowest cost?",
+    "Check this answer against its source for hallucinations",
+    "Route this request cheaper than gpt-4o"
+  ]
+}

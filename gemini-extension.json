@@ -1,0 +1,10 @@
+{
+  "name": "tensorust-llm-router",
+  "version": "1.0.0",
+  "description": "Cheapest LLM that keeps quality, plus hallucination check",
+  "mcpServers": {
+    "tensorust-llm-router": {
+      "httpUrl": "https://router.tensorust.com/api/mcp"
+    }
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "cloudEndpoint": "https://router.tensorust.com/api/mcp",
+  "description": "Cheapest LLM that keeps quality, plus hallucination check. Pick the model for a prompt that keeps answer quality at the lowest cost, with its id on common gateways, and check an LLM answer against its source for unsupported numbers, names and claims. Metered routing with measured savings needs a key.",
+  "homepage": "https://router.tensorust.com/api/checkout?plan=pro&channel=lobehub",
+  "identifier": "tensorust-llm-router",
+  "name": "LLM Router by Tensorust",
+  "prompts": [],
+  "resources": [],
+  "tools": [
+    {
+      "name": "route_model",
+      "title": "Route model",
+      "description": "Pick the LLM for one request: the model that keeps answer quality at the lowest cost, from an optional allow-list. Returns the model, its id on OpenRouter, Vercel AI Gateway, LiteLLM and other gateways, the estimated cost against the baseline, and a decision_id for report_usage.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "messages": {
+            "type": "array",
+            "description": "Chat messages [{role, content}] of the request to route",
+            "items": {
+              "type": "object"
+            }
+          },
+          "prompt": {
+            "type": "string",
+            "description": "Plain prompt (instead of messages)"
+          },
+          "baseline": {
+            "type": "string",
+            "description": "Model you would otherwise use (default openai/gpt-4o)"
+          },
+          "models": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Optional allow-list of model ids"
+          },
+          "lambda": {
+            "type": "number",
+            "description": "Optional savings weight; higher = cheaper picks"
+          }
+        }
+      },
+      "annotations": {
+        "title": "Route model",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "check_grounding",
+      "title": "Check grounding",
+      "description": "Hallucination check: flags numbers, names and claims in an LLM answer that its source (RAG context, documents, tool output) does not contain. Returns hallucination_probability, flagged and the unsupported items.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "answer": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "answer"
+        ]
+      },
+      "annotations": {
+        "title": "Check grounding",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "report_usage",
+      "title": "Report usage",
+      "description": "Report the tokens a routed request actually used; returns the measured savings against the baseline model at list prices.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "decision_id": {
+            "type": "string"
+          },
+          "input_tokens": {
+            "type": "integer"
+          },
+          "output_tokens": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "decision_id",
+          "input_tokens",
+          "output_tokens"
+        ]
+      },
+      "annotations": {
+        "title": "Report usage",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_models",
+      "title": "List models",
+      "description": "Models the router chooses among, with list prices and gateway aliases.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "title": "List models",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "account_status",
+      "title": "Account status",
+      "description": "Plan, status, monthly quota and usage, and month-to-date measured savings for the API key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "title": "Account status",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    }
+  ],
+  "version": "1.0.0",
+  "author": "Tensorust LLC",
+  "authorUrl": "https://tensorust.com",
+  "icon": "https://raw.githubusercontent.com/tensorust-ai/llm-router-mcp/main/logo.png",
+  "tags": [
+    "llm",
+    "router",
+    "routing",
+    "cost",
+    "hallucination",
+    "mcp"
+  ]
+}
