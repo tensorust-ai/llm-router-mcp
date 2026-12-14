@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "tensorust-llm-router": {
+      "type": "http",
+      "url": "https://router.tensorust.com/api/mcp"
+    }
+  }
+}
